@@ -90,6 +90,7 @@ Implementation:
 - Prepared custom domain value `psyxomedegine.ru`.
 - `public-yegine/CNAME` was added after the apex domain started resolving to GitHub Pages through Google DNS.
 - GitHub Pages custom domain was set to `psyxomedegine.ru` through the GitHub API on 2026-07-05.
+- GitHub Pages HTTPS certificate is approved and `https_enforced=true`.
 - Changed GitHub Pages workflow production build to `VITE_BASE_PATH=./` so the same artifact can load both from the repository URL and the custom domain during DNS propagation.
 - Updated `index.html` canonical URL, `og:url`, `og:image`, schema.org `url`, and schema.org `image` to `https://psyxomedegine.ru/`.
 - Added `CLIENT_DOMAIN_INSTRUCTIONS.md` with client-facing DNS steps.
@@ -99,7 +100,7 @@ DNS state observed on 2026-07-05:
 
 ```text
 psyxomedegine.ru      A 185.199.108.153 / 109.153 / 110.153 / 111.153 through Google DNS
-www.psyxomedegine.ru  still resolved to old 95.163.244.138
+www.psyxomedegine.ru  has no authoritative CNAME yet; Google DNS still cached old A 95.163.244.138
 ```
 
 Client must correct `www` DNS. The screenshot showed the CNAME direction reversed. Correct record:
@@ -110,8 +111,8 @@ CNAME www pavelgalkin1985-dot.github.io
 
 After DNS propagates:
 
-- Enable or verify `Enforce HTTPS`.
-- Check `https://psyxomedegine.ru/` and `https://www.psyxomedegine.ru/`.
+- Check normal resolver propagation for `https://psyxomedegine.ru/`; forced GitHub IP check already serves the correct site.
+- Add/fix `www` CNAME and then check `https://www.psyxomedegine.ru/`.
 
 ## Positioning
 
