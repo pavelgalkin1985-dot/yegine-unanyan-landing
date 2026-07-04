@@ -64,7 +64,7 @@ The confirmed client domain is:
 psyxomedegine.ru
 ```
 
-The published artifact includes `public-yegine/CNAME`.
+`public-yegine/CNAME` should be added/published only after the client changes DNS to GitHub Pages. Publishing it too early can make the GitHub Pages deploy fail while the domain still points to the old host.
 
 See:
 

@@ -87,7 +87,8 @@ psyxomedegine.ru
 
 Implementation:
 
-- Added `public-yegine/CNAME` with `psyxomedegine.ru`.
+- Prepared custom domain value `psyxomedegine.ru`.
+- `public-yegine/CNAME` must be added/published only after the client changes DNS to GitHub Pages. Publishing it before DNS is ready caused GitHub Pages deploy to fail with `Deployment failed, try again later` / certificate not ready.
 - Changed GitHub Pages workflow production build to `VITE_BASE_PATH=./` so the same artifact can load both from the repository URL and the custom domain during DNS propagation.
 - Updated `index.html` canonical URL, `og:url`, `og:image`, schema.org `url`, and schema.org `image` to `https://psyxomedegine.ru/`.
 - Added `CLIENT_DOMAIN_INSTRUCTIONS.md` with client-facing DNS steps.
@@ -112,6 +113,7 @@ CNAME www pavelgalkin1985-dot.github.io
 
 After DNS propagates:
 
+- Add `public-yegine/CNAME` with `psyxomedegine.ru` or set the Pages custom domain in GitHub settings/API.
 - Set/verify GitHub Pages custom domain `psyxomedegine.ru`.
 - Enable or verify `Enforce HTTPS`.
 - Check `https://psyxomedegine.ru/` and `https://www.psyxomedegine.ru/`.
@@ -305,7 +307,7 @@ Custom domain preparation:
 DOMAIN_SETUP.md
 ```
 
-Custom domain is confirmed and `public-yegine/CNAME` is present.
+Custom domain is confirmed. `public-yegine/CNAME` is intentionally deferred until DNS points to GitHub Pages.
 
 ## Reviews
 
