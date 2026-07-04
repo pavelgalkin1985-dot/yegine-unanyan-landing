@@ -37,6 +37,7 @@ Recent important commits:
 - `12a8ab0 Update Yegine portrait photos`
 - `0bc896e Version Yegine portrait images`
 - `631638a Document Yegine project memory`
+- `ba96ce2 Add video reviews section`
 
 ## Positioning
 
@@ -80,7 +81,8 @@ Current sections:
 - Trust / professional ethics
 - Documents and education gallery
 - Work formats
-- Video review placeholder
+- ЭМОСКАН method
+- Video reviews
 - Reviews placeholders
 - Confidentiality
 - First meeting preparation
@@ -89,7 +91,6 @@ Current sections:
 
 Prepared future blocks:
 
-- Video review
 - Patient reviews
 - Additional certificates/gallery
 
@@ -239,6 +240,90 @@ Current review sources:
 The site uses short, privacy-safe paraphrased review cards from publicly visible ПроДокторов reviews.
 
 Telegram web-view is linked as a source, but the visible review content in the checked posts was mostly image screenshots and short captions, so text was not manually transcribed into review cards.
+
+## Video Reviews
+
+Video reviews were added and deployed in commit:
+
+```text
+ba96ce2 Add video reviews section
+```
+
+Published URL checked with cache-busting:
+
+```text
+https://pavelgalkin1985-dot.github.io/yegine-unanyan-landing/?v=ba96ce2
+```
+
+Source files supplied by the client were in:
+
+```text
+C:/Users/Admin/Downloads/Егине отзывы/Егине отзывы/
+```
+
+Original files:
+
+```text
+-1155108887173337729.mp4
+1782822504596838.mp4
+1782825994414658.mp4
+IMG_5093.mov
+```
+
+Important implementation decision:
+
+- Do not commit original raw videos to the repository. They were too large for a GitHub Pages landing page: about 86 MB, 780 MB, 304 MB, and 2 GB.
+- Committed only optimized web versions and poster images.
+- Videos are H.264 `.mp4`, vertical 9:16, width 540 px, AAC audio, `+faststart`.
+- The page uses `<video controls playsInline preload="metadata">` so the browser loads only metadata/posters until the visitor presses play.
+
+Active public video files:
+
+```text
+public-yegine/videos/reviews/yegine-review-01.mp4
+public-yegine/videos/reviews/yegine-review-01.jpg
+public-yegine/videos/reviews/yegine-review-02.mp4
+public-yegine/videos/reviews/yegine-review-02.jpg
+public-yegine/videos/reviews/yegine-review-03.mp4
+public-yegine/videos/reviews/yegine-review-03.jpg
+public-yegine/videos/reviews/yegine-review-04.mp4
+public-yegine/videos/reviews/yegine-review-04.jpg
+```
+
+Optimized approximate sizes:
+
+```text
+yegine-review-01.mp4 - 5.76 MB
+yegine-review-02.mp4 - 6.18 MB
+yegine-review-03.mp4 - 3.61 MB
+yegine-review-04.mp4 - 11 MB
+```
+
+Section logic:
+
+- Section id: `#video-reviews`.
+- Navigation item: `Видео`.
+- Desktop layout: 4 cards in a row.
+- Tablet layout: 2 cards.
+- Mobile layout: 1 card.
+- Video copy and file paths are centralized in `src/data/siteContent.ts` as `videoReviews`.
+- Markup is in `src/App.tsx`.
+- Styling is in `src/styles.css`.
+
+Verification completed after deploy:
+
+- `npm run typecheck` passed.
+- `npm run lint` passed.
+- `npm run build` passed.
+- GitHub Pages workflow `28702977579` passed.
+- Published page contains the video section and 4 videos.
+- Desktop check: 4 columns, no horizontal overflow.
+- Mobile check: 1 column, no horizontal overflow.
+- Direct video URL check returned `HTTP 200` for:
+
+```text
+https://pavelgalkin1985-dot.github.io/yegine-unanyan-landing/videos/reviews/yegine-review-04.mp4
+```
 
 ## Verification Checklist
 
