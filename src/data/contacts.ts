@@ -2,7 +2,7 @@ const firstMessage =
   'Здравствуйте, Егине Левоновна! Я перешёл(ла) с вашего сайта и хочу записаться на первичную консультацию. Предпочтительный формат: онлайн / офлайн. Подскажите, пожалуйста, ближайшее свободное время.';
 
 const telegramBusinessLink = 'TODO_TELEGRAM_BUSINESS_LINK';
-const telegramBotUsername = 'YegineUnanyanBot';
+const telegramBotUsername = 'EgineunanyanBot';
 const telegramFallbackLink = 'TODO_YEGINE_TELEGRAM_LINK';
 
 const isRealValue = (value: string) => value.length > 0 && !value.startsWith('TODO_');
@@ -62,7 +62,7 @@ export const contacts = {
   },
   vk: {
     label: 'VK',
-    href: 'TODO_YEGINE_VK_LINK',
+    href: 'https://vk.ru/id698842200',
   },
   firstMessage,
 };

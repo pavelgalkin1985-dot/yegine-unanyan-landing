@@ -17,7 +17,7 @@ npm run preview
 
 - `src/App.tsx` - page layout and section rendering.
 - `src/data/siteContent.ts` - site text, section cards, image metadata.
-- `src/data/contacts.ts` - messenger links, MAX fallback phone link, and first-message text. Replace TODO placeholders before launch.
+- `src/data/contacts.ts` - Telegram bot link, VK link, MAX fallback phone link, and first-message text.
 - `src/styles.css` - visual system and responsive layout.
 - `public-yegine/` - the only public asset directory copied into the production build.
 - `.github/workflows/deploy-pages.yml` - GitHub Pages build/deploy workflow.
@@ -70,9 +70,9 @@ Telegram contact settings are centralized in `src/data/contacts.ts`.
 
 ## TODO Before Launch
 
-- Replace Telegram Business link or Telegram bot username placeholders in `src/data/contacts.ts`.
-- Replace VK placeholder in `src/data/contacts.ts`.
-- Replace the temporary MAX `tel:+79040844777` fallback with the real MAX personal link, QR, or bot link when the client provides it.
+- Replace Telegram Business link if the client provides it; the Telegram bot link is active in `src/data/contacts.ts`.
+- VK is active as `https://vk.ru/id698842200`.
+- MAX currently uses the main phone fallback `tel:+79040844777`; replace it with the real MAX personal link like `https://max.ru/u/...`, QR, or bot link when the client provides it.
 - Replace the GitHub Pages canonical URL in `index.html` after the custom domain is connected.
 - Confirm the final domain and Pages mode.
 - Add video only after permission from patients.
