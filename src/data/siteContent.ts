@@ -21,6 +21,7 @@ export const navItems = [
   { label: 'Метод', href: '#method' },
   { label: 'Документы', href: '#documents' },
   { label: 'Форматы', href: '#formats' },
+  { label: 'Видео', href: '#video-reviews' },
   { label: 'Отзывы', href: '#reviews' },
   { label: 'Контакты', href: '#contacts' },
 ];
@@ -224,6 +225,37 @@ export const paymentRules = [
   'Бронирование времени после предоплаты.',
   'Перенос или отмена возможны за 48 часов.',
   'При поздней отмене или неявке оплата не возвращается, потому что время было закреплено за клиентом.',
+];
+
+export const videoReviews = [
+  {
+    label: 'Видеоотзыв 01',
+    title: 'О бережной поддержке',
+    text: 'Личный опыт обращения и ощущение внимательного, спокойного пространства.',
+    src: 'videos/reviews/yegine-review-01.mp4',
+    poster: 'videos/reviews/yegine-review-01.jpg',
+  },
+  {
+    label: 'Видеоотзыв 02',
+    title: 'О доверии в работе',
+    text: 'История о том, как важны контакт, ясность и чувство безопасности на сессиях.',
+    src: 'videos/reviews/yegine-review-02.mp4',
+    poster: 'videos/reviews/yegine-review-02.jpg',
+  },
+  {
+    label: 'Видеоотзыв 03',
+    title: 'О результате и опоре',
+    text: 'Отзыв о постепенном восстановлении ресурса и более спокойном отношении к себе.',
+    src: 'videos/reviews/yegine-review-03.mp4',
+    poster: 'videos/reviews/yegine-review-03.jpg',
+  },
+  {
+    label: 'Видеоотзыв 04',
+    title: 'О пути изменений',
+    text: 'Живая история о процессе работы и поддержке в сложный период.',
+    src: 'videos/reviews/yegine-review-04.mp4',
+    poster: 'videos/reviews/yegine-review-04.jpg',
+  },
 ];
 
 export const testimonials = [

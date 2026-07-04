@@ -17,6 +17,7 @@ import {
   testimonialSources,
   testimonials,
   trustCards,
+  videoReviews,
 } from './data/siteContent';
 
 type ImageKey = keyof typeof images;
@@ -251,14 +252,26 @@ function App() {
           </div>
         </section>
 
-        <section className="section video-section" aria-labelledby="video-title">
-          <div className="video-placeholder">
-            <span className="play-icon" aria-hidden="true" />
-            <div>
-              <p className="eyebrow">Видеоотзыв</p>
-              <h2 id="video-title">Видеоотзыв пациента</h2>
-              <p>Скоро здесь появится короткий видеоотзыв о результате работы. Сейчас блок подготовлен для будущей публикации.</p>
-            </div>
+        <section className="section video-section" id="video-reviews" aria-labelledby="video-title">
+          <SectionHeading
+            eyebrow="Видеоотзывы"
+            title="Живые истории о пути к внутренней опоре"
+            text="Короткие видео о личном опыте работы, атмосфере сессий и ощущении поддержки."
+          />
+          <div className="video-review-grid" aria-label="Видеоотзывы пациентов">
+            {videoReviews.map((review) => (
+              <article className="video-review-card" key={review.src}>
+                <video controls playsInline preload="metadata" poster={assetUrl(review.poster)} aria-label={review.title}>
+                  <source src={assetUrl(review.src)} type="video/mp4" />
+                  Ваш браузер не поддерживает воспроизведение видео.
+                </video>
+                <div className="video-review-card__copy">
+                  <span>{review.label}</span>
+                  <h3>{review.title}</h3>
+                  <p>{review.text}</p>
+                </div>
+              </article>
+            ))}
           </div>
         </section>
 
