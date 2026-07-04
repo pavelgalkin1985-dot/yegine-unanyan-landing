@@ -88,33 +88,28 @@ psyxomedegine.ru
 Implementation:
 
 - Prepared custom domain value `psyxomedegine.ru`.
-- `public-yegine/CNAME` must be added/published only after the client changes DNS to GitHub Pages. Publishing it before DNS is ready caused GitHub Pages deploy to fail with `Deployment failed, try again later` / certificate not ready.
+- `public-yegine/CNAME` was added after the apex domain started resolving to GitHub Pages through Google DNS.
+- GitHub Pages custom domain was set to `psyxomedegine.ru` through the GitHub API on 2026-07-05.
 - Changed GitHub Pages workflow production build to `VITE_BASE_PATH=./` so the same artifact can load both from the repository URL and the custom domain during DNS propagation.
 - Updated `index.html` canonical URL, `og:url`, `og:image`, schema.org `url`, and schema.org `image` to `https://psyxomedegine.ru/`.
 - Added `CLIENT_DOMAIN_INSTRUCTIONS.md` with client-facing DNS steps.
 - Updated `DOMAIN_SETUP.md` and `README.md`.
 
-Current DNS before the client changes records:
+DNS state observed on 2026-07-05:
 
 ```text
-psyxomedegine.ru      A 95.163.244.138
-www.psyxomedegine.ru  A 95.163.244.138
+psyxomedegine.ru      A 185.199.108.153 / 109.153 / 110.153 / 111.153 through Google DNS
+www.psyxomedegine.ru  still resolved to old 95.163.244.138
 ```
 
-Client must replace DNS with GitHub Pages records:
+Client must correct `www` DNS. The screenshot showed the CNAME direction reversed. Correct record:
 
 ```text
-A @ 185.199.108.153
-A @ 185.199.109.153
-A @ 185.199.110.153
-A @ 185.199.111.153
 CNAME www pavelgalkin1985-dot.github.io
 ```
 
 After DNS propagates:
 
-- Add `public-yegine/CNAME` with `psyxomedegine.ru` or set the Pages custom domain in GitHub settings/API.
-- Set/verify GitHub Pages custom domain `psyxomedegine.ru`.
 - Enable or verify `Enforce HTTPS`.
 - Check `https://psyxomedegine.ru/` and `https://www.psyxomedegine.ru/`.
 
@@ -307,7 +302,7 @@ Custom domain preparation:
 DOMAIN_SETUP.md
 ```
 
-Custom domain is confirmed. `public-yegine/CNAME` is intentionally deferred until DNS points to GitHub Pages.
+Custom domain is confirmed and `public-yegine/CNAME` is present.
 
 ## Reviews
 

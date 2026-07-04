@@ -25,7 +25,7 @@ Confirmed client domain:
 psyxomedegine.ru
 ```
 
-Published artifact should include this file only after the client changes DNS to GitHub Pages:
+Published artifact includes:
 
 ```text
 public-yegine/CNAME
@@ -37,7 +37,7 @@ with:
 psyxomedegine.ru
 ```
 
-GitHub Pages custom domain should then be set to:
+GitHub Pages custom domain is set to:
 
 ```text
 psyxomedegine.ru
@@ -77,7 +77,7 @@ CNAME www pavelgalkin1985-dot.github.io
 
 See `CLIENT_DOMAIN_INSTRUCTIONS.md` for the client-facing instructions.
 
-Important: do not publish `public-yegine/CNAME` before DNS points to GitHub Pages. GitHub Pages deployment can fail while the domain still points to the old host and the certificate is not ready.
+Important: `public-yegine/CNAME` was added only after the apex DNS started resolving to GitHub Pages IP addresses.
 
 After DNS is active:
 

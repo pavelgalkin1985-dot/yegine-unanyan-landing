@@ -18,7 +18,7 @@ https://psyxomedegine.ru/
 - Canonical, Open Graph URL и schema.org URL переведены на `https://psyxomedegine.ru/`.
 - Значение для будущего GitHub Pages custom domain: `psyxomedegine.ru`.
 
-`CNAME` будет опубликован после смены DNS, чтобы текущий сайт не падал до готовности домена.
+`CNAME` уже опубликован после того, как основной домен начал смотреть на GitHub Pages.
 
 ## Инструкция для клиента Егине
 
@@ -96,28 +96,22 @@ TTL можно оставить автоматический или постав
 ## Что делаем мы после DNS
 
 1. Проверяем, что `psyxomedegine.ru` указывает на GitHub Pages.
-2. Добавляем/публикуем `public-yegine/CNAME` со строкой:
-
-   ```text
-   psyxomedegine.ru
-   ```
-
-3. В GitHub репозитории открываем:
+2. В GitHub репозитории открываем:
 
    ```text
    Settings → Pages → Custom domain
    ```
 
-4. Вводим:
+3. Вводим:
 
    ```text
    psyxomedegine.ru
    ```
 
-5. Нажимаем `Save`.
-6. Ждём DNS check.
-7. Включаем `Enforce HTTPS`, когда GitHub разрешит.
-8. Проверяем:
+4. Нажимаем `Save`.
+5. Ждём DNS check.
+6. Включаем `Enforce HTTPS`, когда GitHub разрешит.
+7. Проверяем:
    - `https://psyxomedegine.ru/`
    - `https://www.psyxomedegine.ru/`
    - мобильную версию;
