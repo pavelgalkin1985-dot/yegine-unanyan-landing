@@ -2,65 +2,80 @@
 
 ## Current Published URL
 
-The site is currently published through GitHub Pages repository deploy:
+The site is currently published through GitHub Pages repository deploy and is being prepared for the client domain:
 
 ```text
 https://pavelgalkin1985-dot.github.io/yegine-unanyan-landing/
+https://psyxomedegine.ru/
 ```
 
-Current Vite base path:
+Production Vite base path during the transition:
 
 ```text
-VITE_BASE_PATH=/yegine-unanyan-landing/
+VITE_BASE_PATH=./
 ```
 
-This must stay unchanged while the site is served from the GitHub Pages repository URL.
+Relative asset paths keep the site usable both on the repository URL and on the custom domain while DNS propagates.
 
-## Custom Domain TODO
+## Custom Domain
 
-The client has purchased a domain, but the exact domain name is not confirmed in the project yet.
+Confirmed client domain:
 
-Do not add a `CNAME` file and do not switch production to root deploy until the exact domain is confirmed.
+```text
+psyxomedegine.ru
+```
 
-After the domain is confirmed:
+Published artifact includes:
 
-1. Change the production build base path to:
+```text
+public-yegine/CNAME
+```
 
-   ```text
-   VITE_BASE_PATH=/
-   ```
+with:
 
-2. Add the custom domain in GitHub Pages settings or through the GitHub API.
+```text
+psyxomedegine.ru
+```
 
-3. Add a `CNAME` file to the published artifact with the exact domain name.
+GitHub Pages custom domain should be set to:
 
-4. Update canonical and Open Graph URLs in `index.html`.
+```text
+psyxomedegine.ru
+```
 
-5. Update any README/project memory references that still point to the repository URL as canonical.
+Canonical and Open Graph URLs in `index.html` point to:
 
-6. Configure DNS at the registrar.
+```text
+https://psyxomedegine.ru/
+```
 
 ## DNS Notes
 
-For a `www` domain, for example:
+Current DNS check before the client changes records:
 
 ```text
-www.example.ru
+psyxomedegine.ru      A 95.163.244.138
+www.psyxomedegine.ru  A 95.163.244.138
 ```
 
-usually create a CNAME record pointing to:
+These old records must be replaced.
+
+For the apex/root domain:
 
 ```text
-pavelgalkin1985-dot.github.io
+A @ 185.199.108.153
+A @ 185.199.109.153
+A @ 185.199.110.153
+A @ 185.199.111.153
 ```
 
-For an apex/root domain, for example:
+For `www`:
 
 ```text
-example.ru
+CNAME www pavelgalkin1985-dot.github.io
 ```
 
-use the registrar's supported A, ALIAS, or ANAME records according to GitHub Pages and registrar rules.
+See `CLIENT_DOMAIN_INSTRUCTIONS.md` for the client-facing instructions.
 
 After DNS is active:
 
@@ -68,4 +83,3 @@ After DNS is active:
 2. Enable or verify HTTPS.
 3. Test both HTTP and HTTPS redirects.
 4. Re-run browser checks on desktop and mobile.
-

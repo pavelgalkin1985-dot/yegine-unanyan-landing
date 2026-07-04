@@ -22,6 +22,12 @@ Published GitHub Pages URL:
 https://pavelgalkin1985-dot.github.io/yegine-unanyan-landing/
 ```
 
+Prepared custom domain:
+
+```text
+https://psyxomedegine.ru/
+```
+
 Branch:
 
 ```text
@@ -38,6 +44,77 @@ Recent important commits:
 - `0bc896e Version Yegine portrait images`
 - `631638a Document Yegine project memory`
 - `ba96ce2 Add video reviews section`
+- `64b4783 Update Yegine contact links`
+
+## Final contact/bot status on 2026-07-04
+
+Pavel manually checked the published website and Telegram bot flow; everything works. Waiting for client corrections.
+
+Published URL:
+
+```text
+https://pavelgalkin1985-dot.github.io/yegine-unanyan-landing/
+```
+
+Working Telegram bot link used by the site:
+
+```text
+https://t.me/EgineunanyanBot?start=site
+```
+
+Important:
+
+- The currently connected Telegram token belongs to `@EgineunanyanBot`.
+- `@YegineUnanyanBot` is a different username and is not connected to the current Worker/token.
+- If the client requires `@YegineUnanyanBot`, rename the active bot in BotFather or connect a token for that exact bot, then update `src/data/contacts.ts` and the bot Worker config.
+
+Working contact buttons confirmed on the published site:
+
+- Telegram CTA: `https://t.me/EgineunanyanBot?start=site`
+- VK: `https://vk.ru/id698842200`
+- MAX fallback: `tel:+79040844777`
+- Phone: `tel:+79040844777`
+
+The full Telegram bot application flow was checked from the site. Admin delivery was fixed by setting the bot Worker secret `ADMIN_TELEGRAM_IDS`; new applications now reach the admin.
+
+## Custom domain preparation on 2026-07-04
+
+The site was prepared for the client domain:
+
+```text
+psyxomedegine.ru
+```
+
+Implementation:
+
+- Added `public-yegine/CNAME` with `psyxomedegine.ru`.
+- Changed GitHub Pages workflow production build to `VITE_BASE_PATH=./` so the same artifact can load both from the repository URL and the custom domain during DNS propagation.
+- Updated `index.html` canonical URL, `og:url`, `og:image`, schema.org `url`, and schema.org `image` to `https://psyxomedegine.ru/`.
+- Added `CLIENT_DOMAIN_INSTRUCTIONS.md` with client-facing DNS steps.
+- Updated `DOMAIN_SETUP.md` and `README.md`.
+
+Current DNS before the client changes records:
+
+```text
+psyxomedegine.ru      A 95.163.244.138
+www.psyxomedegine.ru  A 95.163.244.138
+```
+
+Client must replace DNS with GitHub Pages records:
+
+```text
+A @ 185.199.108.153
+A @ 185.199.109.153
+A @ 185.199.110.153
+A @ 185.199.111.153
+CNAME www pavelgalkin1985-dot.github.io
+```
+
+After DNS propagates:
+
+- Set/verify GitHub Pages custom domain `psyxomedegine.ru`.
+- Enable or verify `Enforce HTTPS`.
+- Check `https://psyxomedegine.ru/` and `https://www.psyxomedegine.ru/`.
 
 ## Positioning
 
@@ -118,8 +195,8 @@ src/data/contacts.ts
 
 Current policy:
 
-- Telegram remains TODO until client sends the personal link.
-- VK remains TODO until client sends the personal link.
+- Telegram bot link is active and points to `https://t.me/EgineunanyanBot?start=site`.
+- VK is active: `https://vk.ru/id698842200`.
 - WhatsApp was removed completely.
 - MAX is used instead of WhatsApp.
 - MAX currently uses `tel:+79040844777` as a safe fallback.
@@ -203,15 +280,15 @@ Current description:
 Current canonical:
 
 ```text
-https://pavelgalkin1985-dot.github.io/yegine-unanyan-landing/
+https://psyxomedegine.ru/
 ```
 
-After custom domain connection, replace canonical and Open Graph URLs with the final domain.
+Canonical and Open Graph URLs are already prepared for the custom domain.
 
 GitHub Pages repo deploy base:
 
 ```text
-VITE_BASE_PATH=/yegine-unanyan-landing/
+VITE_BASE_PATH=./
 ```
 
 Workflow:
@@ -228,7 +305,7 @@ Custom domain preparation:
 DOMAIN_SETUP.md
 ```
 
-Do not add a CNAME file or switch `VITE_BASE_PATH=/` until the exact domain is confirmed.
+Custom domain is confirmed and `public-yegine/CNAME` is present.
 
 ## Reviews
 
@@ -360,9 +437,10 @@ curl.exe -I https://pavelgalkin1985-dot.github.io/yegine-unanyan-landing/
 
 ## Known Follow-Ups
 
-- Add real Telegram, VK, and MAX links when client provides them.
-- Replace TODO canonical when domain is chosen.
-- Add video review content.
+- If the client provides a Telegram Business link, decide whether it should replace the bot CTA.
+- If the client requires the bot username `@YegineUnanyanBot`, rename/connect the correct bot and update site + Worker.
+- Replace MAX `tel:+79040844777` with a real MAX personal link like `https://max.ru/u/...` only after the client provides it.
+- Wait for client DNS changes and finish GitHub Pages custom domain/HTTPS verification for `psyxomedegine.ru`.
 - Add approved patient reviews.
 - Possibly replace the second photo with a cleaner original without the `3/3` marker if client sends one.
 - Consider updating GitHub Actions versions if Node 20 action deprecation warnings become blocking.

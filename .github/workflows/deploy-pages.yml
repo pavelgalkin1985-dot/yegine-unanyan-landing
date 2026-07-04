@@ -34,7 +34,7 @@ jobs:
 
       - name: Build
         env:
-          VITE_BASE_PATH: /yegine-unanyan-landing/
+          VITE_BASE_PATH: ./
         run: npm run build
 
       - name: Configure Pages

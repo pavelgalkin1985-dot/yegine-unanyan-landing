@@ -32,6 +32,12 @@ For a custom domain or root deploy:
 VITE_BASE_PATH=/ npm run build
 ```
 
+During the `psyxomedegine.ru` transition, production uses relative asset paths so both the repository URL and the custom domain can load the same artifact:
+
+```bash
+VITE_BASE_PATH=./ npm run build
+```
+
 For a GitHub Pages repository deploy:
 
 ```bash
@@ -44,17 +50,26 @@ For the recommended repository name:
 VITE_BASE_PATH=/yegine-unanyan-landing/ npm run build
 ```
 
-The GitHub Actions workflow sets `VITE_BASE_PATH=/yegine-unanyan-landing/` before `npm run build`.
+The GitHub Actions workflow currently sets `VITE_BASE_PATH=./` before `npm run build` for the `psyxomedegine.ru` transition.
 
 Local `npm run dev` keeps `/` as the base path for convenient local development.
 
 The project intentionally uses `publicDir: 'public-yegine'` in `vite.config.ts` so unrelated legacy files from other projects are not copied into the deploy artifact.
 
-## Custom Domain TODO
+## Custom Domain
 
-The client domain is not confirmed yet. Keep the current GitHub Pages repo deploy settings until the domain is provided.
+The confirmed client domain is:
 
-When the domain is ready, see `DOMAIN_SETUP.md` before changing `VITE_BASE_PATH`, canonical URLs, GitHub Pages settings, or adding a `CNAME` file.
+```text
+psyxomedegine.ru
+```
+
+The published artifact includes `public-yegine/CNAME`.
+
+See:
+
+- `DOMAIN_SETUP.md` for technical setup notes.
+- `CLIENT_DOMAIN_INSTRUCTIONS.md` for the client-facing DNS instruction.
 
 ## Telegram integration
 
@@ -73,8 +88,8 @@ Telegram contact settings are centralized in `src/data/contacts.ts`.
 - Replace Telegram Business link if the client provides it; the Telegram bot link is active in `src/data/contacts.ts`.
 - VK is active as `https://vk.ru/id698842200`.
 - MAX currently uses the main phone fallback `tel:+79040844777`; replace it with the real MAX personal link like `https://max.ru/u/...`, QR, or bot link when the client provides it.
-- Replace the GitHub Pages canonical URL in `index.html` after the custom domain is connected.
-- Confirm the final domain and Pages mode.
+- Wait for the client to update DNS for `psyxomedegine.ru`.
+- After DNS propagates, confirm GitHub Pages custom domain and enable/enforce HTTPS.
 - Add video only after permission from patients.
 - Expand reviews only from public/approved sources without personal data or sensitive medical details.
 - Fill document cards only with confirmed diploma/certificate data from the client.
