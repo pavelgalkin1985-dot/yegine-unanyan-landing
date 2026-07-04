@@ -70,11 +70,11 @@ function FramedImage({ image, className = '' }: { image: ImageKey; className?: s
   );
 }
 
-function SectionHeading({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {
+function SectionHeading({ eyebrow, title, text, id }: { eyebrow: string; title: string; text?: string; id?: string }) {
   return (
     <div className="section-heading">
       <p className="eyebrow">{eyebrow}</p>
-      <h2>{title}</h2>
+      <h2 id={id}>{title}</h2>
       {text ? <p>{text}</p> : null}
     </div>
   );
@@ -254,11 +254,12 @@ function App() {
 
         <section className="section video-section" id="video-reviews" aria-labelledby="video-title">
           <SectionHeading
+            id="video-title"
             eyebrow="Видеоотзывы"
             title="Живые истории о пути к внутренней опоре"
             text="Короткие видео о личном опыте работы, атмосфере сессий и ощущении поддержки."
           />
-          <div className="video-review-grid" aria-label="Видеоотзывы пациентов">
+          <div className="video-review-grid" role="group" aria-label="Видеоотзывы пациентов">
             {videoReviews.map((review) => (
               <article className="video-review-card" key={review.src}>
                 <video controls playsInline preload="metadata" poster={assetUrl(review.poster)} aria-label={review.title}>
@@ -281,7 +282,7 @@ function App() {
             title="Отзывы пациентов"
             text="Короткие выжимки из публичных источников без персональных данных и чувствительных медицинских подробностей."
           />
-          <div className="review-grid" aria-label="Отзывы пациентов">
+          <div className="review-grid" role="group" aria-label="Отзывы пациентов">
             {testimonials.map((item) => (
               <article className="review-card" key={item.text}>
                 <span>{item.source}</span>
@@ -292,7 +293,7 @@ function App() {
               </article>
             ))}
           </div>
-          <div className="source-links" aria-label="Ссылки на источники отзывов">
+          <div className="source-links" role="group" aria-label="Ссылки на источники отзывов">
             {testimonialSources.map((source) => (
               <a className="button button--ghost" href={source.href} target="_blank" rel="noopener noreferrer" key={source.href}>
                 {source.label}
