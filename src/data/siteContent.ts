@@ -177,8 +177,15 @@ export const documentCards = [
     label: 'Диплом',
     title: 'Психологическое консультирование',
     text: 'Профессиональная переподготовка в области общей психологии и психотерапии.',
-    image: 'images/documents/yegine-diploma-psychological-consulting-20260624-v1.jpg',
+    image: 'images/documents/yegine-diploma-psychological-consulting-20260705-v2.jpg',
     alt: 'Диплом Егине Унанян о профессиональной переподготовке по психологическому консультированию',
+  },
+  {
+    label: 'Диплом',
+    title: 'Психиатрия',
+    text: 'Профессиональная переподготовка по программе «Психиатрия», 720 часов.',
+    image: 'images/documents/yegine-diploma-psychiatry-20260705-v1.jpg',
+    alt: 'Диплом Егине Унанян о профессиональной переподготовке по психиатрии',
   },
   {
     label: 'Сертификат',

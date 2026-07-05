@@ -215,7 +215,8 @@ public-yegine/images/yegine/yegine-hero-20260621-v4.jpg
 public-yegine/images/yegine/yegine-about-20260615-v3.jpg
 public-yegine/images/documents/yegine-certificate-addiction-psychology-20260624-v1.jpg
 public-yegine/images/documents/yegine-diploma-medical-specialist-20260624-v1.jpg
-public-yegine/images/documents/yegine-diploma-psychological-consulting-20260624-v1.jpg
+public-yegine/images/documents/yegine-diploma-psychological-consulting-20260705-v2.jpg
+public-yegine/images/documents/yegine-diploma-psychiatry-20260705-v1.jpg
 public-yegine/images/documents/yegine-diploma-therapy-internship-20260624-v1.jpg
 ```
 
@@ -225,8 +226,15 @@ Current image mapping:
 - `yegine-about-20260615-v3.jpg` - about photo from `photo_2026-06-15_13-02-10.jpg`, Егине seated on a sofa in a light suit.
 - `yegine-certificate-addiction-psychology-20260624-v1.jpg` - certificate preview from `PDF.pdf`.
 - `yegine-diploma-medical-specialist-20260624-v1.jpg` - medical specialist diploma preview from `РОССИЙСКАЯ ФЕДЕРАЦИЯ.pdf`.
-- `yegine-diploma-psychological-consulting-20260624-v1.jpg` - psychological consulting retraining diploma preview from `РОССИЙСКАЯ ФЕДЕРАЦИЯ (2).pdf`.
+- `yegine-diploma-psychological-consulting-20260705-v2.jpg` - updated psychology/psychotherapy retraining diploma preview from `photo_2026-07-04_19-47-44.jpg`.
+- `yegine-diploma-psychiatry-20260705-v1.jpg` - psychiatry professional retraining diploma preview from `photo_2026-07-04_19-47-44 (2).jpg`.
 - `yegine-diploma-therapy-internship-20260624-v1.jpg` - therapy internship diploma preview from `РОССИЙСКАЯ.pdf`.
+
+Document update on 2026-07-05:
+
+- Replaced the old psychological consulting diploma image with the new 2024 diploma photo.
+- Added the 2025 psychiatry professional retraining diploma as a document card.
+- Main public positioning remains `Врач-терапевт | Психолог`; do not change header/SEO/services to active "психиатр" wording unless the client explicitly approves the positioning and regulatory wording.
 
 Current source files are preserved in:
 

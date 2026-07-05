@@ -654,6 +654,10 @@ li {
   background: rgba(255, 250, 241, 0.86);
 }
 
+.document-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .document-card h3 {
   font-size: clamp(24px, 2.5vw, 32px);
 }
