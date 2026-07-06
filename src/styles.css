@@ -795,6 +795,10 @@ li {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+.policy-list li {
+  min-height: auto;
+}
+
 .final-cta {
   text-align: center;
   background:

@@ -234,6 +234,8 @@ Document update on 2026-07-05:
 
 - Replaced the old psychological consulting diploma image with the new 2024 diploma photo.
 - Added the 2025 psychiatry professional retraining diploma as a document card.
+- On 2026-07-06, tightened the appointment/cancellation rule cards by removing the forced card min-height for `.policy-list li`.
+- On 2026-07-06, remasked open serial/registration numbers on the psychological consulting and psychiatry diploma previews with light paper-colored plaques.
 - Main public positioning remains `Врач-терапевт | Психолог`; do not change header/SEO/services to active "психиатр" wording unless the client explicitly approves the positioning and regulatory wording.
 
 Current source files are preserved in:
