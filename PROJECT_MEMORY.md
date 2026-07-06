@@ -386,12 +386,18 @@ Section logic:
 
 - Section id: `#video-reviews`.
 - Navigation item: `Видео`.
-- Desktop layout: 4 cards in a row.
+- Desktop layout: 2x2 cards for readable long testimonial copy.
 - Tablet layout: 2 cards.
 - Mobile layout: 1 card.
 - Video copy and file paths are centralized in `src/data/siteContent.ts` as `videoReviews`.
 - Markup is in `src/App.tsx`.
 - Styling is in `src/styles.css`.
+
+Video review text update on 2026-07-06:
+
+- Removed technical labels like `Видеоотзыв 01`.
+- Each card now uses a human story format: title with name, quote, `До терапии`, `После терапии`.
+- Current stories: Анна, Анжелика, Никита, Марина.
 
 Verification completed after deploy:
 

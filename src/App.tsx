@@ -266,9 +266,18 @@ function App() {
                   Ваш браузер не поддерживает воспроизведение видео.
                 </video>
                 <div className="video-review-card__copy">
-                  <span>{review.label}</span>
                   <h3>{review.title}</h3>
-                  <p>{review.text}</p>
+                  <blockquote>{review.quote}</blockquote>
+                  <dl className="video-review-story">
+                    <div>
+                      <dt>До терапии</dt>
+                      <dd>{review.before}</dd>
+                    </div>
+                    <div>
+                      <dt>После терапии</dt>
+                      <dd>{review.after}</dd>
+                    </div>
+                  </dl>
                 </div>
               </article>
             ))}
