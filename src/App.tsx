@@ -22,7 +22,8 @@ import {
 
 type ImageKey = keyof typeof images;
 
-const assetUrl = (path: string) => `${import.meta.env.BASE_URL}${path}`;
+const BASE_URL = import.meta.env.BASE_URL;
+const assetUrl = (path: string) => `${BASE_URL}${path}`;
 
 function ContactButtons({ compact = false }: { compact?: boolean }) {
   return (
