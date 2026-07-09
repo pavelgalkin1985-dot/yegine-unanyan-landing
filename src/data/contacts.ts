@@ -1,9 +1,9 @@
 const firstMessage =
   'Здравствуйте, Егине Левоновна! Я перешёл(ла) с вашего сайта и хочу записаться на первичную консультацию. Предпочтительный формат: онлайн / офлайн. Подскажите, пожалуйста, ближайшее свободное время.';
 
-const telegramBusinessLink = 'TODO_TELEGRAM_BUSINESS_LINK';
-const telegramBotUsername = 'EgineunanyanBot';
-const telegramFallbackLink = 'TODO_YEGINE_TELEGRAM_LINK';
+const telegramBusinessLink = import.meta.env.VITE_TELEGRAM_BUSINESS_LINK || 'TODO_TELEGRAM_BUSINESS_LINK';
+const telegramBotUsername = import.meta.env.VITE_TELEGRAM_BOT_USERNAME || 'EgineunanyanBot';
+const telegramFallbackLink = import.meta.env.VITE_TELEGRAM_FALLBACK_LINK || 'TODO_YEGINE_TELEGRAM_LINK';
 
 const isRealValue = (value: string) => value.length > 0 && !value.startsWith('TODO_');
 const normalizedBotUsername = telegramBotUsername.replace(/^@/, '');
