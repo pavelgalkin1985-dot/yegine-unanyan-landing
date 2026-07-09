@@ -368,5 +368,5 @@ function App() {
   );
 }
 
-export { FramedImage };
+export { FramedImage, ContactButtons };
 export default App;
