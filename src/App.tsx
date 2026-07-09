@@ -368,5 +368,5 @@ function App() {
   );
 }
 
-export { FramedImage };
+export { FramedImage, SectionHeading };
 export default App;
