@@ -35,7 +35,7 @@ export const aboutParagraphs = [
   'Я убеждена: не существует универсальных карт для чужих лабиринтов. Поэтому я не использую шаблонных схем. Вы — не набор диагнозов и жалоб. Вы — уникальная история. И наш путь восстановления душевного равновесия и ресурса тела мы будем прокладывать вместе, шаг за шагом, создавая ваш персональный маршрут к себе.',
 ];
 
-export const requestCards = [
+const rawRequestCards = [
   {
     title: 'Выгорание и хроническая усталость',
     points: [
@@ -118,7 +118,7 @@ export const method = {
     'Судьба человека формируется глубинными эмоциональными программами. Когда человек осознаёт их и переписывает, он начинает жить свою настоящую жизнь.',
 };
 
-export const methodAdvantages = [
+const rawMethodAdvantages = [
   {
     title: 'Скорость результата',
     text: 'Метод помогает быстрее выйти на глубинную причину запроса, не тратя месяцы только на анализ.',
@@ -305,3 +305,13 @@ export const testimonialSources = [
     href: 'https://prodoctorov.ru/moskva/vrach/900369-unanyan/',
   },
 ];
+
+export const requestCards = rawRequestCards.map((card, index) => ({
+  ...card,
+  index: String(index + 1).padStart(2, '0')
+}));
+
+export const methodAdvantages = rawMethodAdvantages.map((item, index) => ({
+  ...item,
+  index: String(index + 1).padStart(2, '0')
+}));

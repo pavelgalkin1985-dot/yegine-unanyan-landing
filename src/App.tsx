@@ -148,9 +148,9 @@ function App() {
             title="С какими запросами я работаю"
           />
           <div className="request-grid">
-            {requestCards.map((card, index) => (
+            {requestCards.map((card) => (
               <article className="content-card content-card--large" key={card.title}>
-                <span>{String(index + 1).padStart(2, '0')}</span>
+                <span>{card.index}</span>
                 <h3>{card.title}</h3>
                 <ul className="request-points">
                   {card.points.map((point) => (
@@ -181,9 +181,9 @@ function App() {
           <div className="method-block">
             <h3 className="method-subtitle">Уникальность метода</h3>
             <div className="trust-grid">
-              {methodAdvantages.map((item, index) => (
+              {methodAdvantages.map((item) => (
                 <article className="content-card" key={item.title}>
-                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  <span>{item.index}</span>
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>
                 </article>
