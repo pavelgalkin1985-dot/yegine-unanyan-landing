@@ -21,7 +21,7 @@ export const navItems = [
   { label: 'Метод', href: '#method' },
   { label: 'Документы', href: '#documents' },
   { label: 'Форматы', href: '#formats' },
-  { label: 'Видео', href: '#video-reviews' },
+  { label: 'Видеоотзывы', href: '#video-reviews' },
   { label: 'Отзывы', href: '#reviews' },
   { label: 'Контакты', href: '#contacts' },
 ];

@@ -451,6 +451,17 @@ curl.exe -I https://pavelgalkin1985-dot.github.io/yegine-unanyan-landing/
 
 ## Known Follow-Ups
 
+## SEO and hero layout update on 2026-07-11
+
+- Updated the primary title and descriptions for the custom domain `psyxomedegine.ru`: `Егине Унанян — врач-терапевт и психолог | Онлайн и очно`.
+- Added indexation controls in `public-yegine/robots.txt` and the canonical one-page sitemap in `public-yegine/sitemap.xml`.
+- Added visible-content-aligned schema.org data for the website and specialist; it deliberately does not describe Egine as an active psychiatrist or promise treatment outcomes.
+- Added Open Graph and Twitter metadata for sharing previews.
+- In the top facts row, `.hero-copy` is now a CSS container. At constrained desktop widths the facts reflow to two columns, preventing the long `Конфиденциальность` label from leaving its card; mobile keeps the existing single-column layout.
+- Renamed the navigation item from `Видео` to `Видеоотзывы`.
+
+Remaining search launch step after publication: add and verify `https://psyxomedegine.ru/` in Google Search Console and Яндекс Вебмастер, then submit `https://psyxomedegine.ru/sitemap.xml`. This requires access to Egine's accounts and cannot be completed from the repository alone.
+
 - If the client provides a Telegram Business link, decide whether it should replace the bot CTA.
 - If the client requires the bot username `@YegineUnanyanBot`, rename/connect the correct bot and update site + Worker.
 - Replace MAX `tel:+79040844777` with a real MAX personal link like `https://max.ru/u/...` only after the client provides it.
