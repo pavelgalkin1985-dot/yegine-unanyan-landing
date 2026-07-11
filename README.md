@@ -70,6 +70,8 @@ See:
 
 - `DOMAIN_SETUP.md` for technical setup notes.
 - `CLIENT_DOMAIN_INSTRUCTIONS.md` for the client-facing DNS instruction.
+- `SEO_CLIENT_INSTRUCTIONS.md` for the client-facing Yandex Webmaster, Google Search Console and Yandex Metrika setup.
+- `SEO_RU_STRATEGY.md` for the Russian-language semantic and content plan.
 
 ## Telegram integration
 

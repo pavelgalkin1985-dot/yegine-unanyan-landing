@@ -462,6 +462,8 @@ curl.exe -I https://pavelgalkin1985-dot.github.io/yegine-unanyan-landing/
 
 Remaining search launch step after publication: add and verify `https://psyxomedegine.ru/` in Google Search Console and Яндекс Вебмастер, then submit `https://psyxomedegine.ru/sitemap.xml`. This requires access to Egine's accounts and cannot be completed from the repository alone.
 
+The full client-facing setup is documented in `SEO_CLIENT_INSTRUCTIONS.md`. It uses DNS TXT confirmation because the client owns the domain and can complete it independently without GitHub access. Yandex Metrika is intentionally deferred until the client creates a counter and supplies only its public numeric ID; do not enable session replay features by default for this health-related site.
+
 - If the client provides a Telegram Business link, decide whether it should replace the bot CTA.
 - If the client requires the bot username `@YegineUnanyanBot`, rename/connect the correct bot and update site + Worker.
 - Replace MAX `tel:+79040844777` with a real MAX personal link like `https://max.ru/u/...` only after the client provides it.
