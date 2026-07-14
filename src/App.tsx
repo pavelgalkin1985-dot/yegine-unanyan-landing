@@ -1,3 +1,4 @@
+import { SectionHeading } from './components/SectionHeading';
 import { contacts } from './data/contacts';
 import {
   aboutParagraphs,
@@ -67,16 +68,6 @@ function FramedImage({ image, className = '' }: { image: ImageKey; className?: s
         onError={handleError}
       />
     </figure>
-  );
-}
-
-function SectionHeading({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {
-  return (
-    <div className="section-heading">
-      <p className="eyebrow">{eyebrow}</p>
-      <h2>{title}</h2>
-      {text ? <p>{text}</p> : null}
-    </div>
   );
 }
 
